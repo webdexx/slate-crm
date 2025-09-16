@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Dashboard - Slate CRM</title>
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">Slate CRM - Parent Dashboard</div>
+        <div class="user-info">
+            <span class="user-name" id="userName">Loading...</span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="welcome-section">
+            <h1 class="welcome-title">Welcome to Your Parent Dashboard</h1>
+            <p class="welcome-subtitle">Stay connected with your child's academic progress and school activities</p>
+        </section>
+
+        <div class="children-section">
+            <h2 style="color: #003566; margin-bottom: 1rem;">Your Children</h2>
+            <div class="children-grid">
+                <div class="child-card" onclick="selectChild('child1')">
+                    <div class="child-name">Emma Johnson</div>
+                    <div class="child-class">Grade 10A</div>
+                </div>
+                <div class="child-card" onclick="selectChild('child2')">
+                    <div class="child-name">Michael Johnson</div>
+                    <div class="child-class">Grade 8B</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="notifications">
+            <h3>🔔 Important Notifications</h3>
+            <ul class="notification-list">
+                <li>Parent-Teacher meeting scheduled for next week</li>
+                <li>Emma's science project due tomorrow</li>
+                <li>School holiday notice for next month</li>
+                <li>Fee payment reminder</li>
+            </ul>
+        </div>
+
+        <div class="quick-stats">
+            <div class="stat-card">
+                <div class="stat-number" id="avgGrade">B+</div>
+                <div class="stat-label">Average Grade</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="attendanceRate">94%</div>
+                <div class="stat-label">Attendance Rate</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="assignmentsDue">5</div>
+                <div class="stat-label">Assignments Due</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="upcomingEvents">3</div>
+                <div class="stat-label">Upcoming Events</div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <h3 class="card-title">👨‍👩‍👧‍👦 Child Progress</h3>
+                <p class="card-content">Monitor your child's academic performance, grades, and overall progress.</p>
+                <button class="card-btn" onclick="viewChildProgress()">View Progress</button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3 class="card-title">📊 Academic Reports</h3>
+                <p class="card-content">Access detailed academic reports, exam results, and performance analytics.</p>
+                <button class="card-btn" onclick="viewAcademicReports()">View Reports</button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3 class="card-title">📅 Attendance</h3>
+                <p class="card-content">Track your child's attendance record and view attendance reports.</p>
+                <button class="card-btn" onclick="viewAttendance()">View Attendance</button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3 class="card-title">📝 Assignments</h3>
+                <p class="card-content">View your child's assignments, due dates, and submission status.</p>
+                <button class="card-btn" onclick="viewAssignments()">View Assignments</button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3 class="card-title">💬 Communication</h3>
+                <p class="card-content">Communicate with teachers and receive important school updates.</p>
+                <button class="card-btn" onclick="viewMessages()">View Messages</button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3 class="card-title">📋 School Events</h3>
+                <p class="card-content">Stay updated with school events, meetings, and important dates.</p>
+                <button class="card-btn" onclick="viewEvents()">View Events</button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3 class="card-title">💰 Fee Management</h3>
+                <p class="card-content">View fee statements, payment history, and make online payments.</p>
+                <button class="card-btn" onclick="manageFees()">Manage Fees</button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3 class="card-title">🚌 Transport</h3>
+                <p class="card-content">Track your child's transport details and bus route information.</p>
+                <button class="card-btn" onclick="viewTransport()">View Transport</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/store.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        let selectedChild = null;
+
+        // Initialize parent dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            if (!auth.isAuthenticated()) {
+                window.location.href = '../../public/index.html';
+                return;
+            }
+
+            // Get current user
+            const user = auth.getCurrentUser();
+            if (user) {
+                document.getElementById('userName').textContent = user.username;
+            }
+
+            // Load parent data
+            loadParentData();
+        });
+
+        function loadParentData() {
+            // Simulate loading parent data
+            console.log('Loading parent data...');
+        }
+
+        function selectChild(childId) {
+            selectedChild = childId;
+            // Update UI to show selected child
+            document.querySelectorAll('.child-card').forEach(card => {
+                card.style.border = 'none';
+            });
+            event.target.closest('.child-card').style.border = '3px solid #ffffff';
+        }
+
+        function logout() {
+            auth.logout();
+        }
+
+        function viewChildProgress() {
+            if (!selectedChild) {
+                alert('Please select a child first');
+                return;
+            }
+            alert('Child Progress feature coming soon!');
+        }
+
+        function viewAcademicReports() {
+            if (!selectedChild) {
+                alert('Please select a child first');
+                return;
+            }
+            alert('Academic Reports feature coming soon!');
+        }
+
+        function viewAttendance() {
+            if (!selectedChild) {
+                alert('Please select a child first');
+                return;
+            }
+            alert('Attendance feature coming soon!');
+        }
+
+        function viewAssignments() {
+            if (!selectedChild) {
+                alert('Please select a child first');
+                return;
+            }
+            alert('Assignments feature coming soon!');
+        }
+
+        function viewMessages() {
+            alert('Communication feature coming soon!');
+        }
+
+        function viewEvents() {
+            alert('School Events feature coming soon!');
+        }
+
+        function manageFees() {
+            alert('Fee Management feature coming soon!');
+        }
+
+        function viewTransport() {
+            alert('Transport feature coming soon!');
+        }
+    </script>
+</body>
+</html>

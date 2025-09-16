@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - Slate CRM</title>
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">Slate CRM - Student Portal</div>
+        <div class="user-info">
+            <span class="user-name" id="userName">Loading...</span>
+            <button class="btn btn-danger" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Profile Header Card -->
+        <section class="card" style="margin-bottom: var(--spacing-xl);">
+            <div class="d-flex justify-between align-center" style="gap: var(--spacing-xl); flex-wrap: wrap;">
+                <div class="d-flex align-center" style="gap: var(--spacing-lg);">
+                    <img id="studentPhoto" src="src/student-data/img/student1.png" alt="Student Photo" style="width:100px;height:100px;border-radius:var(--radius-full);object-fit:cover;border:3px solid var(--color-primary);">
+                    <div>
+                        <h2 id="studentName" class="m-0">Student Name</h2>
+                        <p class="m-0 text-muted" id="studentClass">Class: -</p>
+                        <p class="m-0 text-muted" id="studentRoll">Roll No.: -</p>
+                        <p class="m-0 text-muted" id="studentId">ID: -</p>
+                    </div>
+                </div>
+                <div class="d-grid" style="grid-template-columns: repeat(3, minmax(120px,1fr)); gap: var(--spacing-md); min-width: 360px;">
+                    <div class="stat-card">
+                        <div class="stat-number" id="attendanceRate">-</div>
+                        <div class="stat-label">Attendance</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="performanceScore">-</div>
+                        <div class="stat-label">Performance</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="pendingAssignments">-</div>
+                        <div class="stat-label">Pending Assignments</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grid: Left content + Right sidebar -->
+        <div class="dashboard-grid" style="grid-template-columns: 2fr 1fr; gap: var(--spacing-xl);">
+            <div class="d-grid" style="gap: var(--spacing-xl);">
+                <!-- Assignments -->
+                <section class="card">
+                    <h3 class="card-title">📘 Assignments</h3>
+                    <div id="assignmentsList" class="d-grid" style="gap: var(--spacing-md);"></div>
+                </section>
+
+                <!-- Upcoming Exams & Events in two columns -->
+                <div class="d-grid" style="grid-template-columns: repeat(2, minmax(240px,1fr)); gap: var(--spacing-xl);">
+                    <section class="card">
+                        <h3 class="card-title">🧪 Upcoming Exams</h3>
+                        <ul id="examsList" class="alert-list"></ul>
+                    </section>
+                    <section class="card">
+                        <h3 class="card-title">📅 Upcoming Events</h3>
+                        <ul id="eventsList" class="alert-list"></ul>
+                    </section>
+                </div>
+
+                <!-- Teacher Notes -->
+                <section class="card">
+                    <h3 class="card-title">📝 Teacher Notes</h3>
+                    <div id="teacherNotes" class="d-grid" style="gap: var(--spacing-md);"></div>
+                </section>
+
+                <!-- Calendar & Reports -->
+                <div class="d-grid" style="grid-template-columns: repeat(2, minmax(240px,1fr)); gap: var(--spacing-xl);">
+                    <section class="card">
+                        <h3 class="card-title">📆 Calendar</h3>
+                        <div id="calendarContainer" class="d-grid" style="grid-template-columns: repeat(7,1fr); gap: 6px;"></div>
+                    </section>
+                    <section class="card">
+                        <h3 class="card-title">📊 Reports</h3>
+                        <div id="reportsSection" class="d-grid" style="gap: var(--spacing-md);"></div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Right sidebar: Medical + Forms -->
+            <aside class="d-grid" style="gap: var(--spacing-xl);">
+                <!-- Medical Information -->
+                <section class="card">
+                    <h3 class="card-title">🏥 Medical Information</h3>
+                    <div id="medicalInfo" class="d-grid" style="gap: var(--spacing-sm);"></div>
+                </section>
+
+                <!-- Doubts Form -->
+                <section class="card">
+                    <h3 class="card-title">❓ Doubts Form</h3>
+                    <form id="doubtsForm">
+                        <div class="form-group">
+                            <label for="doubtSubject">Subject</label>
+                            <input type="text" id="doubtSubject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="doubtMessage">Your Doubt</label>
+                            <textarea id="doubtMessage" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-full">Submit Doubt</button>
+                        <div id="doubtMsg" class="text-success mt-2 d-none">Submitted!</div>
+                    </form>
+                </section>
+
+                <!-- Complaint Form -->
+                <section class="card">
+                    <h3 class="card-title">🚩 Complaint Form</h3>
+                    <form id="complaintForm">
+                        <div class="form-group">
+                            <label for="complaintType">Type</label>
+                            <select id="complaintType" required>
+                                <option value="">Select type</option>
+                                <option value="bullying">Bullying</option>
+                                <option value="facility">Facility</option>
+                                <option value="academic">Academic</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="complaintDetails">Details</label>
+                            <textarea id="complaintDetails" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-full">Submit Complaint</button>
+                        <div id="complaintMsg" class="text-success mt-2 d-none">Submitted!</div>
+                    </form>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <script src="../js/store.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../student-data/student-data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (!auth.isAuthenticated()) {
+                window.location.href = '../../public/index.html';
+                return;
+            }
+
+            const user = auth.getCurrentUser();
+            document.getElementById('userName').textContent = user?.username || 'Student';
+
+            // Prefer student data from student-data.js; fallback to store/getUser
+            const studentId = user?.id || 'student1';
+            const fromDataset = (window.studentData || []).find(s => s.id === studentId);
+            const fromStore = store.getUser(studentId);
+            const student = fromDataset || (fromStore ? {
+                id: fromStore.id,
+                username: fromStore.username,
+                className: fromStore.className || '—',
+                rollNo: fromStore.rollNo || '—',
+                photo: '../student-data/img/student1.png',
+                attendance: '—',
+                performance: '—',
+                medical: null,
+            } : {
+                id: 'student1',
+                username: 'Student User',
+                className: 'Grade 10A',
+                rollNo: '23',
+                photo: '',
+                attendance: '95%',
+                performance: 'A',
+                medical: null,
+            });
+
+            // Populate header
+            document.getElementById('studentName').textContent = student.username;
+            document.getElementById('studentClass').textContent = `Class: ${student.className || '—'}`;
+            document.getElementById('studentRoll').textContent = `Roll No.: ${student.rollNo || '—'}`;
+            document.getElementById('studentId').textContent = `ID: ${student.id || '—'}`;
+            document.getElementById('attendanceRate').textContent = student.attendance || '—';
+            document.getElementById('performanceScore').textContent = student.performance || '—';
+            document.getElementById('pendingAssignments').textContent = '3';
+            // Resolve photo path relative to this template (src/templates → src/student-data/img)
+            const resolvedPhoto = (function(p){
+                if (!p || typeof p !== 'string') return '';
+                // If already absolute/http(s), return as is
+                if (/^https?:\/\//i.test(p)) return p;
+                // If path starts with 'src/', we need to step up one level from templates
+                // templates is at src/templates/, so '../' brings us to src/
+                if (p.startsWith('src/')) return `../${p}`;
+                // Otherwise assume path is already relative to src/
+                return `../${p}`;
+            })(student.photo);
+            document.getElementById('studentPhoto').src = resolvedPhoto || 'https://via.placeholder.com/100x100.png?text=Photo';
+
+            // Assignments
+            const assignments = [
+                { title: 'Math: Algebra Worksheet', subject: 'Mathematics', due: 'Fri, 19 Sep', status: 'Pending' },
+                { title: 'Science: Lab Report', subject: 'Science', due: 'Mon, 22 Sep', status: 'Pending' },
+                { title: 'English: Essay Draft', subject: 'English', due: 'Wed, 24 Sep', status: 'Submitted' },
+            ];
+            const assignmentsList = document.getElementById('assignmentsList');
+            assignments.forEach(a => {
+                const item = document.createElement('div');
+                item.className = 'd-flex justify-between align-center card';
+                item.style.padding = 'var(--spacing-md)';
+                item.innerHTML = `
+                    <div>
+                        <div style="font-weight: var(--font-weight-semibold); color: var(--color-primary);">${a.title}</div>
+                        <div class="text-muted">${a.subject} · Due: ${a.due}</div>
+                    </div>
+                    <div class="btn ${a.status === 'Pending' ? 'btn-secondary' : 'btn-success'}">${a.status}</div>
+                `;
+                assignmentsList.appendChild(item);
+            });
+
+            // Exams
+            const exams = [
+                { name: 'Math Midterm', date: '28 Sep', time: '10:00 AM' },
+                { name: 'Science Quiz', date: '02 Oct', time: '09:00 AM' },
+            ];
+            const examsList = document.getElementById('examsList');
+            exams.forEach(e => {
+                const li = document.createElement('li');
+                li.textContent = `${e.name} — ${e.date} at ${e.time}`;
+                examsList.appendChild(li);
+            });
+
+            // Events
+            const events = [
+                { name: 'Annual Sports Meet', date: '05 Oct' },
+                { name: 'Science Fair', date: '12 Oct' },
+            ];
+            const eventsList = document.getElementById('eventsList');
+            events.forEach(ev => {
+                const li = document.createElement('li');
+                li.textContent = `${ev.name} — ${ev.date}`;
+                eventsList.appendChild(li);
+            });
+
+            // Teacher Notes
+            const notes = [
+                { teacher: 'Mr. Smith', note: 'Great participation in class this week.' },
+                { teacher: 'Ms. Johnson', note: 'Submit the lab report by Monday.' },
+            ];
+            const notesWrap = document.getElementById('teacherNotes');
+            notes.forEach(n => {
+                const div = document.createElement('div');
+                div.className = 'card';
+                div.style.padding = 'var(--spacing-md)';
+                div.innerHTML = `<div style="font-weight: var(--font-weight-semibold)">${n.teacher}</div><div class="text-muted">${n.note}</div>`;
+                notesWrap.appendChild(div);
+            });
+
+            // Simple Calendar (current month grid placeholder)
+            const calendar = document.getElementById('calendarContainer');
+            const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+            days.forEach(d => {
+                const hd = document.createElement('div');
+                hd.className = 'text-primary';
+                hd.style.fontWeight = '600';
+                hd.textContent = d;
+                calendar.appendChild(hd);
+            });
+            for (let i = 1; i <= 35; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'card';
+                cell.style.padding = '8px';
+                cell.textContent = i <= 30 ? i : '';
+                calendar.appendChild(cell);
+            }
+
+            // Reports
+            const reports = [
+                { title: 'Term 1 Report Card', action: 'View' },
+                { title: 'Attendance Summary', action: 'Download' },
+                { title: 'Fee Receipt - Sept', action: 'Download' },
+            ];
+            const reportsSection = document.getElementById('reportsSection');
+            reports.forEach(r => {
+                const row = document.createElement('div');
+                row.className = 'd-flex justify-between align-center card';
+                row.style.padding = 'var(--spacing-md)';
+                row.innerHTML = `<div>${r.title}</div><button class="btn btn-primary">${r.action}</button>`;
+                reportsSection.appendChild(row);
+            });
+
+            // Medical Info from student-data.js
+            const medical = student.medical || {
+                bloodGroup: '—',
+                allergies: '—',
+                conditions: '—',
+                emergencyContact: '—',
+                physician: '—',
+                lastCheckup: '—'
+            };
+            const med = document.getElementById('medicalInfo');
+            med.innerHTML = `
+                <div><strong>Blood Group:</strong> ${medical.bloodGroup}</div>
+                <div><strong>Allergies:</strong> ${medical.allergies}</div>
+                <div><strong>Conditions:</strong> ${medical.conditions}</div>
+                <div><strong>Physician:</strong> ${medical.physician}</div>
+                <div><strong>Emergency Contact:</strong> ${medical.emergencyContact}</div>
+                <div><strong>Last Checkup:</strong> ${medical.lastCheckup}</div>
+            `;
+
+            // Forms handlers
+            document.getElementById('doubtsForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                document.getElementById('doubtMsg').classList.remove('d-none');
+                setTimeout(() => document.getElementById('doubtMsg').classList.add('d-none'), 2000);
+                this.reset();
+            });
+
+            document.getElementById('complaintForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                document.getElementById('complaintMsg').classList.remove('d-none');
+                setTimeout(() => document.getElementById('complaintMsg').classList.add('d-none'), 2000);
+                this.reset();
+            });
+        });
+
+        function logout() { auth.logout(); }
+    </script>
+</body>
+</html>

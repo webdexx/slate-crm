@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slate CRM - Login</title>
+    <link rel="stylesheet" href="../src/css/variables.css">
+    <link rel="stylesheet" href="../src/css/base.css">
+    <link rel="stylesheet" href="../src/css/layout.css">
+    <link rel="stylesheet" href="../src/css/variables.css">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Notice Board Section -->
+        <div class="notice-board">
+            <h1>School Notices</h1>
+            <div class="notice-slider">
+                <div class="notice-slide active">
+                    <h3>Welcome to Slate CRM</h3>
+                    <p>Your comprehensive school management system. Access student records, manage attendance, and streamline administrative tasks all in one place.</p>
+                </div>
+                <div class="notice-slide">
+                    <h3>New Features Available</h3>
+                    <p>Check out our latest updates including enhanced gradebook functionality, improved parent communication tools, and streamlined fee management.</p>
+                </div>
+                <div class="notice-slide">
+                    <h3>System Maintenance</h3>
+                    <p>Scheduled maintenance will occur every Sunday from 2:00 AM to 4:00 AM. During this time, the system may be temporarily unavailable.</p>
+                </div>
+                <div class="notice-slide">
+                    <h3>Data Security</h3>
+                    <p>Your data is protected with enterprise-grade security measures. All information is encrypted and stored securely in compliance with educational data protection standards.</p>
+                </div>
+            </div>
+            <div class="slider-dots">
+                <span class="dot active" data-slide="0"></span>
+                <span class="dot" data-slide="1"></span>
+                <span class="dot" data-slide="2"></span>
+                <span class="dot" data-slide="3"></span>
+            </div>
+        </div>
+
+        <!-- Login Section -->
+        <div class="login-section">
+            <div class="login-container">
+                <h2>Login to Slate CRM</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="userId">User ID</label>
+                        <input type="text" id="userId" name="userId" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="login-btn" id="loginBtn">Login</button>
+                    <div id="message" class="error-message" style="display: none;"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../src/js/store.js"></script>
+    <script src="../src/js/auth.js"></script>
+    <script>
+        // Notice Board Slider Functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.notice-slide');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        // Auto-advance slides every 5 seconds
+        setInterval(nextSlide, 5000);
+
+        // Manual slide navigation
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentSlide = index;
+                showSlide(currentSlide);
+            });
+        });
+
+        // Login Form Handling
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const userId = document.getElementById('userId').value;
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('loginBtn');
+            const messageDiv = document.getElementById('message');
+            
+            // Disable button and show loading state
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Logging in...';
+            messageDiv.style.display = 'none';
+            
+            try {
+                // Use auth middleware for validation
+                const result = await auth.validateLogin(userId, password);
+                
+                if (result.success) {
+                    messageDiv.textContent = 'Login successful! Redirecting...';
+                    messageDiv.className = 'success-message';
+                    messageDiv.style.display = 'block';
+                    
+                    // Redirect based on user role
+                    setTimeout(() => {
+                        window.location.href = result.redirectUrl;
+                    }, 1500);
+                } else {
+                    messageDiv.textContent = result.message || 'Invalid credentials';
+                    messageDiv.className = 'error-message';
+                    messageDiv.style.display = 'block';
+                }
+            } catch (error) {
+                messageDiv.textContent = 'An error occurred during login';
+                messageDiv.className = 'error-message';
+                messageDiv.style.display = 'block';
+            } finally {
+                // Re-enable button
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Login';
+            }
+        });
+    </script>
+</body>
+</html>

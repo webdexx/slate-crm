@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - Slate CRM</title>
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">Slate CRM - Admin Portal</div>
+        <div class="user-info">
+            <span class="user-name" id="userName">Loading...</span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="welcome-section">
+            <h1 class="welcome-title">Welcome to Admin Portal</h1>
+            <p class="welcome-subtitle">Manage your school's complete administrative system</p>
+        </section>
+
+        <div class="system-alerts">
+            <h3>⚠️ System Alerts</h3>
+            <ul class="alert-list">
+                <li>Database backup scheduled for tonight</li>
+                <li>3 pending user registrations</li>
+                <li>System maintenance window: Sunday 2-4 AM</li>
+                <li>New software update available</li>
+            </ul>
+        </div>
+
+        <div class="quick-stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalUsers">1,247</div>
+                <div class="stat-label">Total Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="activeStudents">856</div>
+                <div class="stat-label">Active Students</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalTeachers">45</div>
+                <div class="stat-label">Teachers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalParents">346</div>
+                <div class="stat-label">Parents</div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <h3 class="card-title">👥 User Management</h3>
+                <p class="card-content">Manage users, roles, permissions, and access controls across the system.</p>
+                <button class="card-btn" onclick="manageUsers()">Manage Users</button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3 class="card-title">🏫 School Management</h3>
+                <p class="card-content">Configure school settings, academic year, classes, and departments.</p>
+                <button class="card-btn" onclick="manageSchool()">Manage School</button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3 class="card-title">📊 Analytics & Reports</h3>
+                <p class="card-content">View comprehensive analytics, generate reports, and track system performance.</p>
+                <button class="card-btn" onclick="viewAnalytics()">View Analytics</button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3 class="card-title">⚙️ System Settings</h3>
+                <p class="card-content">Configure system preferences, security settings, and application parameters.</p>
+                <button class="card-btn" onclick="manageSettings()">Manage Settings</button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3 class="card-title">🔒 Security & Access</h3>
+                <p class="card-content">Monitor security logs, manage access controls, and audit user activities.</p>
+                <button class="card-btn" onclick="manageSecurity()">Manage Security</button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3 class="card-title">📋 Data Management</h3>
+                <p class="card-content">Backup data, manage storage, and handle data import/export operations.</p>
+                <button class="card-btn" onclick="manageData()">Manage Data</button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3 class="card-title">📧 Communication Center</h3>
+                <p class="card-content">Send announcements, manage notifications, and oversee communication systems.</p>
+                <button class="card-btn" onclick="manageCommunication()">Manage Communication</button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3 class="card-title">💰 Financial Management</h3>
+                <p class="card-content">Manage fees, payments, financial reports, and billing operations.</p>
+                <button class="card-btn" onclick="manageFinance()">Manage Finance</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/store.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        // Initialize admin portal
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            if (!auth.isAuthenticated()) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Get current user
+            const user = auth.getCurrentUser();
+            if (user) {
+                document.getElementById('userName').textContent = user.username;
+            }
+
+            // Load admin data
+            loadAdminData();
+        });
+
+        function loadAdminData() {
+            // Simulate loading admin data
+            console.log('Loading admin data...');
+        }
+
+        function logout() {
+            auth.logout();
+        }
+
+        function manageUsers() {
+            alert('User Management feature coming soon!');
+        }
+
+        function manageSchool() {
+            alert('School Management feature coming soon!');
+        }
+
+        function viewAnalytics() {
+            alert('Analytics & Reports feature coming soon!');
+        }
+
+        function manageSettings() {
+            alert('System Settings feature coming soon!');
+        }
+
+        function manageSecurity() {
+            alert('Security & Access feature coming soon!');
+        }
+
+        function manageData() {
+            alert('Data Management feature coming soon!');
+        }
+
+        function manageCommunication() {
+            alert('Communication Center feature coming soon!');
+        }
+
+        function manageFinance() {
+            alert('Financial Management feature coming soon!');
+        }
+    </script>
+</body>
+</html>

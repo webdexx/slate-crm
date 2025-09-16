@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - Slate CRM</title>
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">Slate CRM - Teacher Dashboard</div>
+        <div class="user-info">
+            <span class="user-name" id="userName">Loading...</span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="welcome-section">
+            <h1 class="welcome-title">Welcome to Your Teacher Dashboard</h1>
+            <p class="welcome-subtitle">Manage your classes, students, and teaching resources efficiently</p>
+        </section>
+
+        <div class="urgent-tasks">
+            <h3>🚨 Urgent Tasks</h3>
+            <ul class="task-list">
+                <li>Grade 25 pending assignments</li>
+                <li>Update attendance for Class 10A</li>
+                <li>Prepare lesson plan for tomorrow</li>
+                <li>Review exam papers</li>
+            </ul>
+        </div>
+
+        <div class="quick-stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalStudents">156</div>
+                <div class="stat-label">Total Students</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="pendingGrades">25</div>
+                <div class="stat-label">Pending Grades</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="activeClasses">8</div>
+                <div class="stat-label">Active Classes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="upcomingExams">3</div>
+                <div class="stat-label">Upcoming Exams</div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <h3 class="card-title">👥 Class Management</h3>
+                <p class="card-content">Manage your classes, view student rosters, and track class performance.</p>
+                <button class="card-btn" onclick="manageClasses()">Manage Classes</button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3 class="card-title">📝 Gradebook</h3>
+                <p class="card-content">Enter grades, manage assignments, and track student academic progress.</p>
+                <button class="card-btn" onclick="manageGrades()">Manage Grades</button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3 class="card-title">📅 Attendance</h3>
+                <p class="card-content">Mark attendance, view attendance reports, and manage student attendance records.</p>
+                <button class="card-btn" onclick="manageAttendance()">Manage Attendance</button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3 class="card-title">📋 Assignments</h3>
+                <p class="card-content">Create assignments, set due dates, and track submission status.</p>
+                <button class="card-btn" onclick="manageAssignments()">Manage Assignments</button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3 class="card-title">📊 Reports</h3>
+                <p class="card-content">Generate academic reports, performance analytics, and class statistics.</p>
+                <button class="card-btn" onclick="viewReports()">View Reports</button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3 class="card-title">💬 Communication</h3>
+                <p class="card-content">Communicate with students, parents, and colleagues through the messaging system.</p>
+                <button class="card-btn" onclick="viewMessages()">View Messages</button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3 class="card-title">📚 Resources</h3>
+                <p class="card-content">Access teaching materials, lesson plans, and educational resources.</p>
+                <button class="card-btn" onclick="viewResources()">View Resources</button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3 class="card-title">📅 Schedule</h3>
+                <p class="card-content">View your teaching schedule, upcoming events, and important dates.</p>
+                <button class="card-btn" onclick="viewSchedule()">View Schedule</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/store.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        // Initialize teacher dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            if (!auth.isAuthenticated()) {
+                window.location.href = '../../public/index.html';
+                return;
+            }
+
+            // Get current user
+            const user = auth.getCurrentUser();
+            if (user) {
+                document.getElementById('userName').textContent = user.username;
+            }
+
+            // Load teacher data
+            loadTeacherData();
+        });
+
+        function loadTeacherData() {
+            // Simulate loading teacher data
+            console.log('Loading teacher data...');
+        }
+
+        function logout() {
+            auth.logout();
+        }
+
+        function manageClasses() {
+            alert('Class Management feature coming soon!');
+        }
+
+        function manageGrades() {
+            alert('Gradebook Management feature coming soon!');
+        }
+
+        function manageAttendance() {
+            alert('Attendance Management feature coming soon!');
+        }
+
+        function manageAssignments() {
+            alert('Assignment Management feature coming soon!');
+        }
+
+        function viewReports() {
+            alert('Reports feature coming soon!');
+        }
+
+        function viewMessages() {
+            alert('Communication feature coming soon!');
+        }
+
+        function viewResources() {
+            alert('Resources feature coming soon!');
+        }
+
+        function viewSchedule() {
+            alert('Schedule feature coming soon!');
+        }
+    </script>
+</body>
+</html>
